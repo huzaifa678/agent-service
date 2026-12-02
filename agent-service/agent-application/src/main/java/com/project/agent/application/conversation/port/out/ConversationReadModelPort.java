@@ -1,5 +1,6 @@
 package com.project.agent.application.conversation.port.out;
 
+import com.project.agent.application.conversation.port.in.ConversationSummary;
 import com.project.agent.domain.conversation.Conversation;
 import com.project.agent.domain.vo.identity.ConversationId;
 import com.project.agent.domain.vo.identity.UserId;
@@ -16,5 +17,12 @@ public interface ConversationReadModelPort {
 
     Optional<Conversation> findById(ConversationId id);
 
+    /** Full aggregates for a user — used by the event-sourced write repository. */
     List<Conversation> findByUserId(UserId userId);
+
+    /**
+     * Summary rows for the list view (no messages loaded). The query side uses this instead of
+     * {@link #findByUserId} so listing conversations stays a single, N+1-free query.
+     */
+    List<ConversationSummary> findSummariesByUserId(UserId userId);
 }

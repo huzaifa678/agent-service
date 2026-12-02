@@ -1,5 +1,6 @@
 package com.project.agent.adapter.out.persistence.conversation;
 
+import com.project.agent.application.conversation.port.in.ConversationSummary;
 import com.project.agent.application.conversation.port.out.ConversationProjectionPort;
 import com.project.agent.application.conversation.port.out.ConversationReadModelPort;
 import com.project.agent.domain.conversation.Conversation;
@@ -54,6 +55,21 @@ public class ConversationPersistenceAdapter implements ConversationProjectionPor
     public List<Conversation> findByUserId(UserId userId) {
         return repository.findByUserId(userId.value()).stream()
                 .map(mapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<ConversationSummary> findSummariesByUserId(UserId userId) {
+        return repository.findSummariesByUserId(userId.value()).stream()
+                .map(v -> new ConversationSummary(
+                        v.getId(),
+                        v.getTenantId(),
+                        v.getUserId(),
+                        v.getTitle(),
+                        v.getStatus(),
+                        (int) v.getMessageCount(),
+                        v.getCreatedAt(),
+                        v.getUpdatedAt()))
                 .toList();
     }
 }
