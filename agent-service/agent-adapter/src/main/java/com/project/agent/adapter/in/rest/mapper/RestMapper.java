@@ -5,6 +5,7 @@ import com.project.agent.adapter.in.rest.dto.ConversationResponse;
 import com.project.agent.adapter.in.rest.dto.FeedbackResponse;
 import com.project.agent.adapter.in.rest.dto.MessageResponse;
 import com.project.agent.adapter.in.rest.dto.ToolExecutionResponse;
+import com.project.agent.application.conversation.port.in.ConversationSummary;
 import com.project.agent.domain.conversation.Conversation;
 import com.project.agent.domain.execution.agent.AgentExecution;
 import com.project.agent.domain.execution.tool.ToolExecution;
@@ -26,6 +27,19 @@ public class RestMapper {
                 conversation.messageCount(),
                 conversation.getCreatedAt(),
                 conversation.getUpdatedAt()
+        );
+    }
+
+    public ConversationResponse toResponse(ConversationSummary summary) {
+        return new ConversationResponse(
+                summary.id(),
+                summary.tenantId(),
+                summary.userId(),
+                summary.title(),
+                summary.status(),
+                summary.messageCount(),
+                summary.createdAt(),
+                summary.updatedAt()
         );
     }
 

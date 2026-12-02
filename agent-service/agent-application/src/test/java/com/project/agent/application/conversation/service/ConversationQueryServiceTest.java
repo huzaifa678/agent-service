@@ -1,5 +1,6 @@
 package com.project.agent.application.conversation.service;
 
+import com.project.agent.application.conversation.port.in.ConversationSummary;
 import com.project.agent.application.conversation.port.out.ConversationReadModelPort;
 import com.project.agent.domain.conversation.Conversation;
 import com.project.agent.domain.conversation.exception.ConversationNotFoundException;
@@ -18,6 +19,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -72,22 +74,24 @@ public class ConversationQueryServiceTest {
     }
 
     @Test
-    void byUser_returnsConversations() {
+    void byUser_returnsSummaries() {
         UUID userId = UUID.randomUUID();
 
-        List<Conversation> conversations = List.of(
-                conversation(UUID.randomUUID()),
-                conversation(UUID.randomUUID())
+        List<ConversationSummary> summaries = List.of(
+                new ConversationSummary(UUID.randomUUID(), UUID.randomUUID(), userId,
+                        "First", "ACTIVE", 3, Instant.now(), Instant.now()),
+                new ConversationSummary(UUID.randomUUID(), UUID.randomUUID(), userId,
+                        "Second", "ACTIVE", 0, Instant.now(), Instant.now())
         );
 
-        when(conversationReadModel.findByUserId(UserId.of(userId)))
-                .thenReturn(conversations);
+        when(conversationReadModel.findSummariesByUserId(UserId.of(userId)))
+                .thenReturn(summaries);
 
-        List<Conversation> result = service.byUser(userId);
+        List<ConversationSummary> result = service.byUser(userId);
 
         assertEquals(2, result.size());
-        assertSame(conversations, result);
-        verify(conversationReadModel).findByUserId(UserId.of(userId));
+        assertSame(summaries, result);
+        verify(conversationReadModel).findSummariesByUserId(UserId.of(userId));
     }
 
     @Test

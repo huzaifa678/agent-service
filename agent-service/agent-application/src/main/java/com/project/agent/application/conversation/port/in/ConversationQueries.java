@@ -11,7 +11,8 @@ public interface ConversationQueries {
 
     Conversation getById(UUID conversationId);
 
-    List<Conversation> byUser(UUID userId);
+    /** List view: summaries only (no message bodies), served from the read-model projection. */
+    List<ConversationSummary> byUser(UUID userId);
 
     List<Message> messages(UUID conversationId);
 }

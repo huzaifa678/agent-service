@@ -1,6 +1,7 @@
 package com.project.agent.application.conversation.service;
 
 import com.project.agent.application.conversation.port.in.ConversationQueries;
+import com.project.agent.application.conversation.port.in.ConversationSummary;
 import com.project.agent.application.conversation.port.out.ConversationReadModelPort;
 import com.project.agent.domain.conversation.Conversation;
 import com.project.agent.domain.conversation.exception.ConversationNotFoundException;
@@ -34,8 +35,8 @@ public class ConversationQueryService implements ConversationQueries {
     }
 
     @Override
-    public List<Conversation> byUser(UUID userId) {
-        return conversationReadModel.findByUserId(UserId.of(userId));
+    public List<ConversationSummary> byUser(UUID userId) {
+        return conversationReadModel.findSummariesByUserId(UserId.of(userId));
     }
 
     @Override
