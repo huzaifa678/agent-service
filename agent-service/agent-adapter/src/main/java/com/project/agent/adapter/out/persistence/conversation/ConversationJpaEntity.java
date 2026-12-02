@@ -9,6 +9,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -52,6 +54,9 @@ public class ConversationJpaEntity {
     private Instant updatedAt;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    // SUBSELECT loads messages for the whole result set in one extra query, so listing a
+    // user's conversations stays 2 queries instead of 1 + N (one per conversation).
+    @Fetch(FetchMode.SUBSELECT)
     @JoinColumn(name = "conversation_id")
     @OrderColumn(name = "position")
     @Builder.Default
