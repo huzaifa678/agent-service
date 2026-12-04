@@ -87,7 +87,7 @@ subprojects {
             // guava (transitive via grpc-services) 33.5.0-jre -> 33.7.2-jre:
             // CVE-2026-102554 (DoS via unthrottled allocation on deserialization).
             // Keep the -jre flavor; conflict resolution already lands on -jre here.
-            implementation("com.google.guava:guava:33.7.2-jre")
+            implementation("com.google.guava:guava:33.8.0-jre")
             // snappy-java (transitive via confluent kafka-clients) -> 1.1.10.9:
             // CVE-2026-108106 (decompression DoS), CVE-2026-93451 (buffer overflow).
             implementation("org.xerial.snappy:snappy-java:1.1.10.9")
