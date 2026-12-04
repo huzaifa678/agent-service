@@ -1,0 +1,76 @@
+version: 2
+updates:
+  # --- Gradle (root build.gradle holds the plugin versions, the Spring/Cloud/gRPC/
+  # langchain4j platform BOMs and the hand-pinned security overrides; the four
+  # agent-* modules declare their own implementation deps) ---
+  - package-ecosystem: "gradle"
+    directories:
+      - "/"
+      - "/agent-service/*"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "build(deps)"
+      prefix-development: "build(deps-dev)"
+    # Group ecosystems that MUST move together so a PR is one coherent, buildable
+    # change instead of several half-bumped versions that break the platform BOM.
+    groups:
+      spring:
+        patterns:
+          - "org.springframework"
+          - "org.springframework.*"
+          - "org.springframework.boot*"
+          - "org.springframework.cloud*"
+          - "org.springframework.grpc*"
+      kafka-avro:
+        patterns:
+          - "org.apache.avro*"
+          - "io.confluent*"
+          - "com.github.davidmc24.gradle.plugin.avro*"
+      grpc-otel:
+        patterns:
+          - "io.grpc*"
+          - "io.opentelemetry*"
+          - "io.opentelemetry.instrumentation*"
+      langchain4j:
+        patterns:
+          - "dev.langchain4j*"
+      testing:
+        patterns:
+          - "org.testcontainers*"
+          - "org.mockito*"
+          - "org.junit*"
+          - "au.com.dius.pact*"
+          - "com.tngtech.archunit*"
+    ignore:
+      # Stay on the current Spring major line — a cross-major jump needs the plugin,
+      # the BOM and the Java baseline moved together by hand, not by Dependabot.
+      - dependency-name: "org.springframework.boot*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.springframework.cloud*"
+        update-types: ["version-update:semver-major"]
+
+  # --- GitHub Actions ---
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci(actions)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # --- Docker base image (keeps the runtime FROM current; note: this bumps the base
+  # image tag/digest only — OS-package CVEs inside the image are patched by the
+  # `apt-get upgrade` in the Dockerfile at build time, not by Dependabot) ---
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "build(docker)"
