@@ -10,7 +10,7 @@ plugins {
 ext {
     set('springGrpcVersion', "1.0.2")
     set('springCloudVersion', "2025.1.0")
-    set('springBootVersion', "4.1.0")
+    set('springBootVersion', "4.2.0")
     set('confluentVersion', "7.6.1")
     // avro 1.11.3 -> 1.11.4 fixes CVE-2024-47561 (schema-parsing RCE).
     set('avroVersion', "1.11.4")
