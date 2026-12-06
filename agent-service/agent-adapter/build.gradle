@@ -18,6 +18,8 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	runtimeOnly 'org.postgresql:postgresql'
 
+	implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
 	implementation 'dev.langchain4j:langchain4j'
 	implementation 'dev.langchain4j:langchain4j-open-ai'
 	implementation 'dev.langchain4j:langchain4j-anthropic'
