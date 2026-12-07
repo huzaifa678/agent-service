@@ -66,7 +66,7 @@ public class ConversationPersistenceMapper {
                 .build();
     }
 
-    private Message toDomain(MessageJpaEntity entity) {
+    public Message toDomain(MessageJpaEntity entity) {
         return Message.reconstitute(
                 MessageId.of(entity.getId()),
                 MessageContent.of(entity.getContent()),
