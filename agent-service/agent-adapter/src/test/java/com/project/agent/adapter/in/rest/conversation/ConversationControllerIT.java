@@ -185,6 +185,59 @@ class ConversationControllerIT extends PostgreSQLContainerConfig {
                 .andExpect(jsonPath("$[1].content").value("Second"));
     }
 
+    @Test
+    void messages_paged_returnsRequestedSliceInPositionOrder() throws Exception {
+        String conversationId = createConversation(fixedTenantId, fixedUserId, "Paged Messages");
+        addMessage(conversationId, "USER", "First");
+        addMessage(conversationId, "ASSISTANT", "Second");
+        addMessage(conversationId, "USER", "Third");
+
+        // First page: two messages, ascending by position (not the whole aggregate).
+        mockMvc.perform(get("/api/v1/agent/conversations/{id}/messages", conversationId)
+                        .param("page", "0").param("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].content").value("First"))
+                .andExpect(jsonPath("$[1].content").value("Second"));
+
+        // Second page: the remaining message.
+        mockMvc.perform(get("/api/v1/agent/conversations/{id}/messages", conversationId)
+                        .param("page", "1").param("size", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].content").value("Third"));
+    }
+
+    @Test
+    void messages_pageBeyondRange_returnsEmpty() throws Exception {
+        String conversationId = createConversation(fixedTenantId, fixedUserId, "Empty Page");
+        addMessage(conversationId, "USER", "Only");
+
+        mockMvc.perform(get("/api/v1/agent/conversations/{id}/messages", conversationId)
+                        .param("page", "5").param("size", "10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void messages_noPagingParams_returnsAllMessages() throws Exception {
+        String conversationId = createConversation(fixedTenantId, fixedUserId, "No Paging");
+        addMessage(conversationId, "USER", "A");
+        addMessage(conversationId, "ASSISTANT", "B");
+        addMessage(conversationId, "USER", "C");
+
+        mockMvc.perform(get("/api/v1/agent/conversations/{id}/messages", conversationId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(3));
+    }
+
+    private void addMessage(String conversationId, String role, String content) throws Exception {
+        mockMvc.perform(post("/api/v1/agent/conversations/{id}/messages", conversationId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new AddMessageRequest(role, content, 10, 0))))
+                .andExpect(status().isOk());
+    }
+
     private String createConversation(UUID tenantId, UUID userId, String title) throws Exception {
         StartConversationRequest request = TestDataFactory.startConversationRequest(tenantId, userId, title);
 
