@@ -15,4 +15,7 @@ public interface ConversationQueries {
     List<ConversationSummary> byUser(UUID userId);
 
     List<Message> messages(UUID conversationId);
+
+    /** A single page of a conversation's messages (ascending by position). */
+    List<Message> messages(UUID conversationId, int page, int size);
 }
