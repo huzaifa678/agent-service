@@ -1,16 +1,26 @@
 package com.project.agent.adapter.out.persistence.conversation;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 /** Spring Data repository for {@link ConversationJpaEntity}. */
 public interface ConversationJpaRepository extends JpaRepository<ConversationJpaEntity, UUID> {
 
     List<ConversationJpaEntity> findByUserId(UUID userId);
+
+    /**
+     * Detail read: fetch the conversation together with its messages in a single query.
+     * The collection is LAZY, so without this graph the mapper would trigger a second
+     * (batched) select; the graph left-join-fetches messages up front for the one aggregate.
+     */
+    @EntityGraph(attributePaths = "messages")
+    Optional<ConversationJpaEntity> findById(UUID id);
 
     /**
      * List-view projection: selects conversation summary columns and computes the message count
