@@ -26,6 +26,16 @@ public class MessageJpaEntity {
     @Id
     private UUID id;
 
+    // Read-only mappings of the FK + order columns owned by the parent's
+    // @JoinColumn/@OrderColumn, so messages can be queried (and paged) directly by
+    // conversation without loading the whole aggregate. insertable/updatable=false
+    // keeps the Conversation collection the sole writer of these columns.
+    @Column(name = "conversation_id", insertable = false, updatable = false)
+    private UUID conversationId;
+
+    @Column(name = "position", insertable = false, updatable = false)
+    private int position;
+
     @Column(columnDefinition = "text", nullable = false)
     private String content;
 

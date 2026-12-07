@@ -5,9 +5,11 @@ import com.project.agent.application.conversation.port.out.ConversationProjectio
 import com.project.agent.application.conversation.port.out.ConversationReadModelPort;
 import com.project.agent.domain.conversation.Conversation;
 import com.project.agent.domain.conversation.ConversationStatus;
+import com.project.agent.domain.message.Message;
 import com.project.agent.domain.vo.identity.ConversationId;
 import com.project.agent.domain.vo.identity.UserId;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -25,6 +27,7 @@ import java.util.Optional;
 public class ConversationPersistenceAdapter implements ConversationProjectionPort, ConversationReadModelPort {
 
     private final ConversationJpaRepository repository;
+    private final MessageJpaRepository messageRepository;
     private final ConversationPersistenceMapper mapper;
 
     @Override
@@ -54,6 +57,15 @@ public class ConversationPersistenceAdapter implements ConversationProjectionPor
     @Override
     public List<Conversation> findByUserId(UserId userId) {
         return repository.findByUserId(userId.value()).stream()
+                .map(mapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Message> findMessages(ConversationId id, int page, int size) {
+        return messageRepository
+                .findByConversationIdOrderByPositionAsc(id.value(), PageRequest.of(page, size))
+                .stream()
                 .map(mapper::toDomain)
                 .toList();
     }

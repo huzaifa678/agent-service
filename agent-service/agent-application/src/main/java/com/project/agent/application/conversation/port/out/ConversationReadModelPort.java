@@ -2,6 +2,7 @@ package com.project.agent.application.conversation.port.out;
 
 import com.project.agent.application.conversation.port.in.ConversationSummary;
 import com.project.agent.domain.conversation.Conversation;
+import com.project.agent.domain.message.Message;
 import com.project.agent.domain.vo.identity.ConversationId;
 import com.project.agent.domain.vo.identity.UserId;
 
@@ -25,4 +26,10 @@ public interface ConversationReadModelPort {
      * {@link #findByUserId} so listing conversations stays a single, N+1-free query.
      */
     List<ConversationSummary> findSummariesByUserId(UserId userId);
+
+    /**
+     * A page of a conversation's messages, ascending by position, served directly from the
+     * read-model {@code messages} table without materialising the whole aggregate.
+     */
+    List<Message> findMessages(ConversationId id, int page, int size);
 }

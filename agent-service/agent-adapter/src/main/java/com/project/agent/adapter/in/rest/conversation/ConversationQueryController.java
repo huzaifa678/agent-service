@@ -19,6 +19,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ConversationQueryController {
 
+    private static final int DEFAULT_PAGE_SIZE = 50;
+
     private final ConversationQueries conversationQueries;
 
     private final RestMapper mapper;
@@ -47,12 +49,18 @@ public class ConversationQueryController {
 
     @GetMapping("/{id}/messages")
     public List<MessageResponse> messages(
-            @PathVariable UUID id
+            @PathVariable UUID id,
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size
     ) {
 
-        return conversationQueries
-                .messages(id)
-                .stream()
+        // No paging params → unchanged behaviour (all messages). Either param present →
+        // serve a single page straight from the read model (page defaults 0, size 50).
+        var messages = (page == null && size == null)
+                ? conversationQueries.messages(id)
+                : conversationQueries.messages(id, page == null ? 0 : page, size == null ? DEFAULT_PAGE_SIZE : size);
+
+        return messages.stream()
                 .map(mapper::toResponse)
                 .toList();
     }

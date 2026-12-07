@@ -43,4 +43,9 @@ public class ConversationQueryService implements ConversationQueries {
     public List<Message> messages(UUID conversationId) {
         return getById(conversationId).getMessages();
     }
+
+    @Override
+    public List<Message> messages(UUID conversationId, int page, int size) {
+        return conversationReadModel.findMessages(ConversationId.of(conversationId), page, size);
+    }
 }

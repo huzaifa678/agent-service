@@ -10,8 +10,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
-import org.hibernate.annotations.Fetch;
-import org.hibernate.annotations.FetchMode;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -78,10 +76,8 @@ public class AgentExecutionJpaEntity {
 
     private Instant completedAt;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    // SUBSELECT loads tool executions for the whole result set in one extra query, so listing
-    // a conversation's executions stays 2 queries instead of 1 + N (one per execution).
-    @Fetch(FetchMode.SUBSELECT)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    // Using default batch fetch instead for not overloading the server/
     @JoinColumn(name = "agent_execution_id")
     @OrderColumn(name = "position")
     @Builder.Default
