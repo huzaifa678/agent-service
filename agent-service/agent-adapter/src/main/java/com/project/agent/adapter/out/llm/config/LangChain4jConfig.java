@@ -10,6 +10,7 @@ import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
 import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.pgvector.PgVectorEmbeddingStore;
+import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -97,20 +98,12 @@ public class LangChain4jConfig {
     @Bean
     @Lazy
     public EmbeddingStore<TextSegment> embeddingStore(
-            @Value("${agent.vector.host:localhost}") String host,
-            @Value("${agent.vector.port:5434}") int port,
-            @Value("${agent.vector.database:agent_db}") String database,
-            @Value("${agent.vector.user:agent_user}") String user,
-            @Value("${agent.vector.password:agent_password}") String password,
+            DataSource dataSource,
             @Value("${agent.vector.table:conversation_embeddings}") String table,
             @Value("${agent.vector.dimension:1536}") int dimension
     ) {
-        return PgVectorEmbeddingStore.builder()
-                .host(host)
-                .port(port)
-                .database(database)
-                .user(user)
-                .password(password)
+        return PgVectorEmbeddingStore.datasourceBuilder()
+                .datasource(dataSource)
                 .table(table)
                 .dimension(dimension)
                 .createTable(true)
