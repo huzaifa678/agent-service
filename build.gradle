@@ -78,7 +78,7 @@ subprojects {
             // The libraries below are not managed by the Spring Boot BOM, so a direct
             // Gradle constraint is enough to force the fixed version.
             // lz4-java 1.10.1 -> 1.11.4: CVE-2026-106451 (insecure temp-file RCE).
-            implementation("at.yawk.lz4:lz4-java:1.11.4")
+            implementation("at.yawk.lz4:lz4-java:1.15.0")
             // bouncycastle 1.81 -> 1.85: CVE-2025-14813, CVE-2026-8763, CVE-2026-13506.
             implementation("org.bouncycastle:bcprov-jdk18on:1.85")
             // opennlp 2.5.4 -> 2.5.9: CVE-2026-40682 (XXE), CVE-2026-42027 (class
