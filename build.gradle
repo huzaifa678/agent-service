@@ -73,7 +73,7 @@ subprojects {
         implementation(platform("dev.langchain4j:langchain4j-bom:${langchain4jVersion}"))
 
         constraints {
-            implementation("com.google.protobuf:protobuf-java:4.34.2")
+            implementation("com.google.protobuf:protobuf-java:4.36.2")
             implementation("com.google.protobuf:protobuf-java-util:4.34.2")
             // The libraries below are not managed by the Spring Boot BOM, so a direct
             // Gradle constraint is enough to force the fixed version.
