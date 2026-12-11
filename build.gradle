@@ -83,7 +83,7 @@ subprojects {
             implementation("org.bouncycastle:bcprov-jdk18on:1.85")
             // opennlp 2.5.4 -> 2.5.9: CVE-2026-40682 (XXE), CVE-2026-42027 (class
             // loading), CVE-2026-42440 (DoS).
-            implementation("org.apache.opennlp:opennlp-tools:2.5.9")
+            implementation("org.apache.opennlp:opennlp-tools:3.0.0")
             // guava (transitive via grpc-services) 33.5.0-jre -> 33.7.2-jre:
             // CVE-2026-102554 (DoS via unthrottled allocation on deserialization).
             // Keep the -jre flavor; conflict resolution already lands on -jre here.
